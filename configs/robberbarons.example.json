@@ -1,0 +1,31 @@
+{
+  "listen": "0.0.0.0",
+  "port": 8095,
+  "dataDir": "/var/lib/robberbarons",
+  "webDir": "",
+  "tlsCert": "",
+  "tlsKey": "",
+  "redirectHTTPPort": 0,
+  "acmeWebroot": "",
+  "trustedProxies": [],
+  "logLevel": "info",
+  "logFormat": "text",
+  "defaultLanguage": "en",
+  "defaultDifficulty": "normal",
+  "defaultView": "2d",
+  "demoIdleSeconds": 60,
+  "maxScoresPerDifficulty": 100,
+  "scoreRateLimit": 6,
+  "maxBodyBytes": 8192,
+  "readTimeout": "15s",
+  "writeTimeout": "30s",
+  "idleTimeout": "2m",
+  "shutdownTimeout": "10s",
+  "frameAncestors": ["'self'"],
+  "sandbox": {
+    "noNewPrivs": true,
+    "landlock": true,
+    "seccomp": true,
+    "dropCapabilities": true
+  }
+}

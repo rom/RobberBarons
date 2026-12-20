@@ -1,0 +1,11 @@
+{
+  "listen": "0.0.0.0",
+  "port": 443,
+  "dataDir": "/var/lib/robberbarons",
+  "tlsCert": "/etc/robberbarons/tls/fullchain.pem",
+  "tlsKey": "/etc/robberbarons/tls/privkey.pem",
+  "redirectHTTPPort": 80,
+  "acmeWebroot": "/var/lib/robberbarons/acme",
+  "logFormat": "json",
+  "frameAncestors": ["'self'"]
+}

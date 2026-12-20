@@ -1,0 +1,11 @@
+{
+  "name": "Robber Barons",
+  "short_name": "Robber Barons",
+  "description": "A quirky wild-west crime caper: rob trains, banks and saloons with your gang across 40 levels.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a0f08",
+  "theme_color": "#3a1f12",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

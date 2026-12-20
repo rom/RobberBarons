@@ -1,0 +1,156 @@
+{
+  "id": "robberbarons",
+  "title": "Robber Barons",
+  "tagline": "Quick on the draw, quicker with the loot",
+  "description": "A quirky wild-west crime caper: you are a pistol-happy crime lord with a gang of lovable villains. Rob trains and train stations, stick up stagecoaches, crack banks, saloons, general stores and undertakers in town after town, raid the gold miners, rustle horses and cows, and fight off cavalry, sheriff posses, bears, wolves and rival gangs for the title of Robber Baron. 40 levels, a boss every 10 levels and a megaboss at level 40. 2D and 3D views, six difficulties from Super Easy to Insane, XP, stamina and strength that grow with every level you win.",
+  "genre": "Action / western",
+  "released": "2026-12-20",
+  "color": "#d9822b",
+  "cover": "robberbarons.jpg",
+  "players": "1",
+  "tags": [
+    "wild west",
+    "40 levels",
+    "bosses + megaboss",
+    "6 difficulties",
+    "2D / 3D"
+  ],
+  "command": "robberbarons",
+  "args": [
+    "-listen",
+    "{address}",
+    "-port",
+    "{port}",
+    "-data-dir",
+    "{data}",
+    "-trusted-proxies",
+    "127.0.0.1/32,::1/128"
+  ],
+  "healthPath": "/healthz",
+  "nativeGamepad": true,
+  "highScores": {
+    "paths": [
+      "/api/scores?difficulty=all&limit=50"
+    ],
+    "list": "entries",
+    "name": "name",
+    "score": "score",
+    "date": "date",
+    "detail": "difficulty",
+    "submitPath": "/api/scores"
+  },
+  "controls": [
+    {
+      "keys": "Arrows / WASD",
+      "action": "Move (up/down walks deeper or closer)"
+    },
+    {
+      "keys": "Space",
+      "action": "Jump"
+    },
+    {
+      "keys": "J",
+      "action": "Shoot (hold: fan the hammer)"
+    },
+    {
+      "keys": "K",
+      "action": "Dodge roll"
+    },
+    {
+      "keys": "L",
+      "action": "Throw dynamite"
+    },
+    {
+      "keys": "E",
+      "action": "Rob, lasso, stick up, punch"
+    },
+    {
+      "keys": "Q",
+      "action": "Rally the gang"
+    },
+    {
+      "keys": "V",
+      "action": "Switch 2D / 3D view"
+    },
+    {
+      "keys": "P / Esc",
+      "action": "Pause menu"
+    }
+  ],
+  "keys": {
+    "up": "ArrowUp",
+    "down": "ArrowDown",
+    "left": "ArrowLeft",
+    "right": "ArrowRight",
+    "a": "KeyJ",
+    "b": "KeyK",
+    "x": "KeyL",
+    "y": "KeyE",
+    "start": "KeyP",
+    "select": "Escape"
+  },
+  "language": {
+    "storage": "robberbarons.settings.v1",
+    "field": "lang"
+  },
+  "source": {
+    "repo": "https://github.com/rom/RobberBarons",
+    "build": "make build",
+    "install": [
+      "bin/robberbarons:robberbarons"
+    ]
+  },
+  "translations": {
+    "sv": {
+      "tagline": "Snabb på avtryckaren, snabbare med bytet",
+      "description": "En knasig kriminalkomedi i vilda västern: du är en skjutglad gangsterboss med ett gäng sympatiska skurkar. Råna tåg och järnvägsstationer, plundra diligensen, knäck banker, saluner, lanthandlar och begravningsbyråer i stad efter stad, anfall guldgrävarna, stjäl hästar och kor och slå tillbaka kavalleriet, sheriffens uppbåd, björnar, vargar och rivaliserande gäng i kampen om titeln Rövarbaron. 40 nivåer, en boss var tionde nivå och en megaboss på nivå 40. 2D- och 3D-vy, sex svårighetsgrader från Superlätt till Vansinnig, XP, uthållighet och styrka som växer med varje nivå du vinner.",
+      "genre": "Action / western",
+      "players": "1",
+      "tags": [
+        "vilda västern",
+        "40 nivåer",
+        "bossar + megaboss",
+        "6 svårighetsgrader",
+        "2D / 3D"
+      ],
+      "controls": [
+        {
+          "keys": "Piltangenter / WASD",
+          "action": "Gå (upp/ner går djupare eller närmare)"
+        },
+        {
+          "keys": "Mellanslag",
+          "action": "Hoppa"
+        },
+        {
+          "keys": "J",
+          "action": "Skjut (håll in: snabbeld)"
+        },
+        {
+          "keys": "K",
+          "action": "Undanrullning"
+        },
+        {
+          "keys": "L",
+          "action": "Kasta dynamit"
+        },
+        {
+          "keys": "E",
+          "action": "Råna, lassa, hota, slå"
+        },
+        {
+          "keys": "Q",
+          "action": "Samla gänget"
+        },
+        {
+          "keys": "V",
+          "action": "Växla 2D- / 3D-vy"
+        },
+        {
+          "keys": "P / Esc",
+          "action": "Pausmeny"
+        }
+      ]
+    }
+  }
+}

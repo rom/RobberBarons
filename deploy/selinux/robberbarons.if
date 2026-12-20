@@ -1,0 +1,68 @@
+## <summary>Robber Barons wild-west browser game server.</summary>
+
+########################################
+## <summary>
+##	Execute the Robber Barons server in its domain.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed to transition.</summary>
+## </param>
+#
+interface(`robberbarons_domtrans',`
+	gen_require(`
+		type robberbarons_t, robberbarons_exec_t;
+	')
+
+	corecmd_search_bin($1)
+	domtrans_pattern($1, robberbarons_exec_t, robberbarons_t)
+')
+
+########################################
+## <summary>
+##	Read the Robber Barons configuration.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`robberbarons_read_config',`
+	gen_require(`
+		type robberbarons_etc_t;
+	')
+
+	files_search_etc($1)
+	read_files_pattern($1, robberbarons_etc_t, robberbarons_etc_t)
+')
+
+########################################
+## <summary>
+##	Manage the Robber Barons certificates (for ACME clients).
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`robberbarons_manage_certs',`
+	gen_require(`
+		type robberbarons_cert_t;
+	')
+
+	manage_files_pattern($1, robberbarons_cert_t, robberbarons_cert_t)
+')
+
+########################################
+## <summary>
+##	Read the Robber Barons hall of fame (backups, monitoring).
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`robberbarons_read_state',`
+	gen_require(`
+		type robberbarons_var_lib_t;
+	')
+
+	files_search_var_lib($1)
+	read_files_pattern($1, robberbarons_var_lib_t, robberbarons_var_lib_t)
+')

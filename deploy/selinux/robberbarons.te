@@ -1,0 +1,95 @@
+# SELinux policy module for the Robber Barons game server.
+# Build and load: deploy/selinux/build.sh [PORTS]   (needs selinux-policy-devel)
+#
+# The server runs in its own domain robberbarons_t. It may:
+#   - bind its game port (robberbarons_port_t, 8095 by default) and the
+#     standard HTTP ports (80/443, http_port_t) for HTTPS + redirect,
+#   - read its configuration and certificates (/etc/robberbarons),
+#   - read and write its state (/var/lib/robberbarons: the hall of fame),
+#   - log to the journal.
+# It cannot execute other programs, connect anywhere, or touch user files.
+policy_module(robberbarons, 1.0.0)
+
+########################################
+# Declarations
+########################################
+
+type robberbarons_t;
+type robberbarons_exec_t;
+init_daemon_domain(robberbarons_t, robberbarons_exec_t)
+
+type robberbarons_etc_t;
+files_config_file(robberbarons_etc_t)
+
+type robberbarons_cert_t;
+files_type(robberbarons_cert_t)
+
+type robberbarons_var_lib_t;
+files_type(robberbarons_var_lib_t)
+
+type robberbarons_unit_file_t;
+systemd_unit_file(robberbarons_unit_file_t)
+
+# semanage port -a -t robberbarons_port_t -p tcp 8095
+type robberbarons_port_t;
+corenet_port(robberbarons_port_t)
+
+########################################
+# Local policy
+########################################
+
+# self: signals (SIGHUP reload), the built-in sandbox (prctl, capset,
+# seccomp, Landlock need no extra permissions beyond setcap/getcap)
+allow robberbarons_t self:process { signal_perms getcap setcap getsched setrlimit };
+allow robberbarons_t self:capability { net_bind_service setpcap };
+dontaudit robberbarons_t self:capability { dac_override dac_read_search sys_admin sys_resource };
+allow robberbarons_t self:fifo_file rw_fifo_file_perms;
+allow robberbarons_t self:unix_dgram_socket create_socket_perms;
+allow robberbarons_t self:unix_stream_socket create_stream_socket_perms;
+
+# network: listen on the game port and on 80/443
+allow robberbarons_t self:tcp_socket create_stream_socket_perms;
+corenet_tcp_bind_generic_node(robberbarons_t)
+allow robberbarons_t robberbarons_port_t:tcp_socket name_bind;
+corenet_tcp_bind_http_port(robberbarons_t)
+corenet_sendrecv_all_client_packets(robberbarons_t)
+
+# configuration and certificates: read only
+read_files_pattern(robberbarons_t, robberbarons_etc_t, robberbarons_etc_t)
+list_dirs_pattern(robberbarons_t, robberbarons_etc_t, robberbarons_etc_t)
+read_files_pattern(robberbarons_t, robberbarons_cert_t, robberbarons_cert_t)
+read_lnk_files_pattern(robberbarons_t, robberbarons_cert_t, robberbarons_cert_t)
+list_dirs_pattern(robberbarons_t, robberbarons_cert_t, robberbarons_cert_t)
+
+# state: the hall of fame (scores.json, written atomically via rename)
+manage_files_pattern(robberbarons_t, robberbarons_var_lib_t, robberbarons_var_lib_t)
+manage_dirs_pattern(robberbarons_t, robberbarons_var_lib_t, robberbarons_var_lib_t)
+files_var_lib_filetrans(robberbarons_t, robberbarons_var_lib_t, { dir file })
+
+# the binary maps itself; nothing else may be executed
+allow robberbarons_t robberbarons_exec_t:file { map read open getattr execute };
+
+kernel_read_system_state(robberbarons_t)
+kernel_read_kernel_sysctls(robberbarons_t)
+dev_read_urand(robberbarons_t)
+dev_read_rand(robberbarons_t)
+dev_rw_null(robberbarons_t)
+files_read_etc_files(robberbarons_t)
+files_search_var_lib(robberbarons_t)
+miscfiles_read_localization(robberbarons_t)
+logging_send_syslog_msg(robberbarons_t)
+fs_getattr_all_fs(robberbarons_t)
+auth_read_passwd(robberbarons_t)
+
+optional_policy(`
+	miscfiles_read_generic_certs(robberbarons_t)
+')
+
+# certbot writes renewed certificates; the deploy hook copies them into
+# /etc/robberbarons/tls, which restorecon labels robberbarons_cert_t.
+optional_policy(`
+	gen_require(`
+		type certbot_t;
+	')
+	manage_files_pattern(certbot_t, robberbarons_cert_t, robberbarons_cert_t)
+')
