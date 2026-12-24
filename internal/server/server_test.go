@@ -142,7 +142,8 @@ func TestStatic(t *testing.T) {
 	}
 	for _, c := range cases {
 		w := do(h, httptest.NewRequest("GET", c.path, nil))
-		if w.Code != c.code {
+		// Go 1.27 redirects a path like /../ with 307 instead of 301.
+		if w.Code != c.code && !(c.code == 301 && w.Code == 307) {
 			t.Errorf("%s: code %d", c.path, w.Code)
 			continue
 		}
