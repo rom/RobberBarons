@@ -13,3 +13,6 @@ func Apply(opts Options) Report {
 
 // Verify has nothing to check outside Linux.
 func Verify(rep Report, deniedPath string) []Probe { return nil }
+
+// SystemReadOnlyPaths has nothing to list outside Linux: there is no Landlock.
+func SystemReadOnlyPaths() []string { return nil }
