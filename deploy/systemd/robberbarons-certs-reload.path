@@ -1,0 +1,13 @@
+# Reloads Robber Barons when its TLS certificate changes (e.g. after a
+# Let's Encrypt renewal or gen-selfsigned.sh). Enable with:
+#   systemctl enable --now robberbarons-certs-reload.path
+[Unit]
+Description=Watch the Robber Barons TLS certificate for changes
+
+[Path]
+PathChanged=/etc/robberbarons/tls/fullchain.pem
+PathChanged=/etc/robberbarons/tls/privkey.pem
+Unit=robberbarons-certs-reload.service
+
+[Install]
+WantedBy=multi-user.target

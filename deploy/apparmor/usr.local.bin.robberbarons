@@ -1,0 +1,62 @@
+# AppArmor profile for the Robber Barons game server (Debian/Ubuntu/SUSE).
+# Install (scripts/install.sh does this when AppArmor is active):
+#   sudo cp deploy/apparmor/usr.local.bin.robberbarons /etc/apparmor.d/
+#   sudo apparmor_parser -r /etc/apparmor.d/usr.local.bin.robberbarons
+# Test in complain mode first if you changed paths:  sudo aa-complain robberbarons
+abi <abi/3.0>,
+include <tunables/global>
+
+profile robberbarons /usr/local/bin/robberbarons flags=(enforce) {
+  include <abstractions/base>
+
+  # only to bind ports < 1024 if you grant it in the unit; dropped after bind
+  capability net_bind_service,
+  # the built-in sandbox clears the bounding set when started as root
+  capability setpcap,
+
+  network inet stream,
+  network inet6 stream,
+  network unix dgram,
+  # SIGHUP (reload certificate), SIGTERM/SIGINT (graceful stop) from systemd
+  signal (receive) set=(hup, term, int, quit, kill) peer=unconfined,
+
+  /usr/local/bin/robberbarons mr,
+
+  # configuration and certificates (read only)
+  /etc/robberbarons/ r,
+  /etc/robberbarons/** r,
+  /etc/letsencrypt/live/** r,
+  /etc/letsencrypt/archive/** r,
+
+  # hall of fame
+  owner /var/lib/robberbarons/ rw,
+  owner /var/lib/robberbarons/** rwk,
+
+  # optional development client directory (webDir) - add yours here
+  # /srv/robberbarons/web/** r,
+
+  /etc/ssl/** r,
+  /etc/pki/** r,
+  /etc/ca-certificates/** r,
+  /etc/mime.types r,
+  /etc/localtime r,
+  /usr/share/zoneinfo/** r,
+  /dev/urandom r,
+  /dev/null rw,
+  /proc/sys/kernel/cap_last_cap r,
+  /proc/sys/net/core/somaxconn r,
+  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size r,
+  owner @{PROC}/@{pid}/** r,
+
+  deny /bin/** x,
+  deny /usr/bin/** x,
+  deny /usr/sbin/** x,
+  deny /sbin/** x,
+  deny ptrace,
+  deny mount,
+  deny umount,
+  deny pivot_root,
+  deny @{HOME}/** rwx,
+  deny /root/** rwx,
+  deny /proc/sys/kernel/** w,
+}

@@ -1,0 +1,7 @@
+/usr/local/bin/robberbarons                 --  gen_context(system_u:object_r:robberbarons_exec_t,s0)
+/usr/bin/robberbarons                       --  gen_context(system_u:object_r:robberbarons_exec_t,s0)
+/etc/robberbarons(/.*)?                         gen_context(system_u:object_r:robberbarons_etc_t,s0)
+/etc/robberbarons/tls(/.*)?                     gen_context(system_u:object_r:robberbarons_cert_t,s0)
+/var/lib/robberbarons(/.*)?                     gen_context(system_u:object_r:robberbarons_var_lib_t,s0)
+/etc/systemd/system/robberbarons.*          --  gen_context(system_u:object_r:robberbarons_unit_file_t,s0)
+/usr/lib/systemd/system/robberbarons.*      --  gen_context(system_u:object_r:robberbarons_unit_file_t,s0)

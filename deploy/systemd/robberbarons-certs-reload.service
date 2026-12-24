@@ -1,0 +1,9 @@
+# Started by robberbarons-certs-reload.path: sends SIGHUP to the game,
+# which swaps the certificate without dropping connections.
+[Unit]
+Description=Reload the Robber Barons TLS certificate
+After=robberbarons.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl try-reload-or-restart robberbarons.service

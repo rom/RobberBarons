@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#3a1f12">
+<meta name="description" content="Robber Barons: a quirky wild-west crime caper in 2D and 3D.">
+<title>Robber Barons</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="theme-desert">
+  <canvas id="game" aria-label="Robber Barons"></canvas>
+  <div id="gl"></div>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div class="portrait" id="hud-portrait"></div>
+      <div class="bars">
+        <div class="hud-name" id="hud-name"></div>
+        <div class="bar hp"><i id="hud-hp"></i><span id="hud-hptext"></span></div>
+        <div class="bar xp"><i id="hud-xp"></i></div>
+        <div class="hud-row"><span class="cyl" id="hud-ammo"></span><span class="dyn" id="hud-dyn"></span><span class="lives" id="hud-lives"></span></div>
+      </div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-level" id="hud-level"></div>
+      <div class="hud-obj" id="hud-obj"></div>
+    </div>
+    <div class="hud-right">
+      <div class="loot" id="hud-loot">$0</div>
+      <div class="gang" id="hud-gang"></div>
+      <button class="hud-btn" id="hud-pause" data-i18n-aria="menu.pause" title="Pause">❚❚</button>
+    </div>
+    <div class="bossbar" id="bossbar" hidden><div class="bossname" id="bossname"></div><div class="bar boss"><i id="bosshp"></i></div></div>
+    <div class="banner" id="banner" hidden></div>
+    <div class="fps" id="fps" hidden></div>
+  </div>
+
+  <div id="touch" hidden>
+    <div class="stick"><div class="knob"></div></div>
+    <div class="tbtns">
+      <button data-btn="shoot" class="big">🔫</button>
+      <button data-btn="jump">⤒</button>
+      <button data-btn="dodge">↻</button>
+      <button data-btn="dynamite">🧨</button>
+      <button data-btn="action">🤠</button>
+      <button data-btn="rally">📣</button>
+    </div>
+    <div class="ttop"><button data-btn="view">2D/3D</button><button data-btn="pause">❚❚</button></div>
+  </div>
+
+  <div id="screens"></div>
+
+  <div id="cutscene" hidden>
+    <div class="subs" id="subs"></div>
+    <button class="skip" id="skip" data-i18n="cut.skip">Skip ▸</button>
+  </div>
+
+  <div id="langbar" role="group" aria-label="Language"></div>
+  <div id="demo-banner" hidden></div>
+  <div id="toast" hidden></div>
+  <noscript><p class="noscript">Robber Barons needs JavaScript.</p></noscript>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
